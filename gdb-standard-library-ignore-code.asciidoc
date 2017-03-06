@@ -1,4 +1,9 @@
-`define skipstdcxxheaders
+One of the annoying parts of debugging using gdb is that stepping into a function causes a lot of step into standard library code that you usually don't want to debug.  Adding the following to .gdbinit  makes gdb ignore library code for stepping into.
+
+Source:  https://xaizek.github.io/2016-05-26/skipping-standard-library-in-gdb/
+
+```
+define skipstdcxxheaders
 python
 def skipAllIn(root):
     import os
@@ -21,4 +26,4 @@ end
 define hookpost-attach
     skipstdcxxheaders
 end
-`
+```
